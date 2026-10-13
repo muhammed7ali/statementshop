@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="max-w-2xl mx-auto px-margin-mobile pt-32 pb-24 font-sans text-body-md text-on-surface-variant space-y-4">
+  <h1 class="font-display text-headline-lg-mobile text-on-surface mb-6">Privacy Policy</h1>
+  <p class="bg-secondary-container text-on-secondary-container px-4 py-3 text-[13px]"><strong>Shop owner:</strong> this is a starting template, not legal advice. Replace it with a policy reviewed for your business (edit <code>templates/core/privacy.html</code>) before launch.</p>
+  <h2 class="font-display text-headline-md text-on-surface pt-4">What we collect</h2>
+  <p>When you place an order or create an account we collect your name, email address, phone number and delivery address so we can fulfil and support your order. We do not store card or UPI credentials — payments are handled by Razorpay or your own UPI app.</p>
+  <h2 class="font-display text-headline-md text-on-surface pt-4">How we use it</h2>
+  <p>To process and deliver orders, send order updates, respond to your questions and meet legal and accounting obligations. We do not sell your personal data.</p>
+  <h2 class="font-display text-headline-md text-on-surface pt-4">Cookies</h2>
+  <p>We use essential cookies to keep your bag and sign-in working. We do not use advertising cookies.</p>
+  <h2 class="font-display text-headline-md text-on-surface pt-4">Your choices</h2>
+  <p>You can ask us to correct or delete your account data by contacting us{% if SHOP_EMAIL %} at {{ SHOP_EMAIL }}{% endif %}.</p>
+</section>
+{% endblock %}

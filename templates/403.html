@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not allowed — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="w-full max-w-lg mx-auto px-margin-mobile pt-40 pb-32 text-center">
+  <h1 class="font-display text-headline-lg-mobile text-on-surface mb-3">You don't have access to this page.</h1>
+  <p class="font-sans text-body-md text-on-surface-variant mb-8">This area is for shop staff only.</p>
+  <a href="{% url 'core:home' %}" class="btn-primary">Back to home</a>
+</section>
+{% endblock %}

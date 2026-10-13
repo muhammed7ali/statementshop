@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static shop_tags %}
+{% block content %}
+<section class="relative w-full h-[80vh] md:h-[90vh] flex items-end overflow-hidden bg-primary">
+  <img src="{% static 'img/hero-main.jpg' %}" alt="Model wearing a tailored charcoal wool coat in a minimal concrete atrium" class="absolute inset-0 w-full h-full object-cover opacity-90" fetchpriority="high">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+  <div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-16 md:pb-24">
+    <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-white/70 mb-4">The Collection</p>
+    <h1 class="font-display text-headline-lg-mobile md:text-display-lg text-white max-w-2xl">Architecture,<br>Worn.</h1>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="{% url 'catalog:list' %}?sort=new" class="btn-primary bg-white text-primary border-white hover:bg-transparent hover:text-white">Shop New Arrivals</a>
+      <a href="{% url 'catalog:list' %}" class="btn-secondary border-white text-white hover:bg-white hover:text-primary">Explore Collection</a>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-[128px] text-center">
+  <p class="font-display text-headline-md md:text-headline-lg text-on-surface max-w-3xl mx-auto leading-snug">
+    Considered garments for a discerning wardrobe — cut with the same precision as the buildings that inspire them.
+  </p>
+</section>
+
+{% if featured %}
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-16 md:pb-[128px]">
+  <div class="flex items-end justify-between mb-8 md:mb-12">
+    <h2 class="font-display text-headline-md md:text-headline-lg text-on-surface">Featured Pieces</h2>
+    <a href="{% url 'catalog:list' %}" class="font-sans text-label-caps tracking-[0.15em] uppercase text-on-surface-variant hover:text-primary transition-colors hidden md:block">View All</a>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+    {% for product in featured %}
+      {% include "partials/_product_card.html" with product=product extra_class=forloop.first|yesno:"col-span-2 md:col-span-2,"%}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="tree-texture bg-secondary-container/40 py-16 md:py-[128px] mb-16 md:mb-[128px]">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+    <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-secondary mb-4">Made to last</p>
+    <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6 max-w-2xl mx-auto">Quiet structure. Honest materials.</h2>
+    <p class="font-sans text-body-lg text-on-surface-variant max-w-xl mx-auto mb-8">Every piece is chosen for its line, its cloth and how it ages. Free shipping on orders over {{ FREE_SHIPPING_THRESHOLD|inr }}.</p>
+    <a href="{% url 'catalog:list' %}" class="btn-secondary">Discover the collection</a>
+  </div>
+</section>
+
+{% if tiles %}
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-16 md:pb-[128px]">
+  <h2 class="font-display text-headline-md md:text-headline-lg text-on-surface mb-8 md:mb-12">Shop by Category</h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+    {% for t in tiles %}
+    <a href="{{ t.category.get_absolute_url }}" class="group relative aspect-[3/4] overflow-hidden bg-surface-container block">
+      <img src="{{ t.image }}" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+      <span class="absolute bottom-4 left-4 font-sans text-label-caps tracking-[0.15em] uppercase text-white">{{ t.category.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

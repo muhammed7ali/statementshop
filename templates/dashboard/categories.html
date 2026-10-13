@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block dash_content %}
+<h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Categories</h1>
+<p class="font-sans text-body-md text-on-surface-variant mb-8">Categories group your products in the shop menu. Lower position numbers appear first. Hide a category to remove it (and its products) from the shop without deleting anything.</p>
+<form method="post" class="max-w-3xl">
+  {% csrf_token %}
+  {{ formset.management_form }}
+  {% if formset.non_form_errors %}<p class="text-[13px] text-error mb-3" role="alert">{{ formset.non_form_errors.0 }}</p>{% endif %}
+  <div class="border border-outline-variant">
+    <div class="hidden sm:grid grid-cols-[1fr_100px_90px_80px] gap-4 px-4 py-3 border-b border-outline-variant text-label-caps tracking-[0.1em] uppercase text-on-surface-variant font-sans">
+      <span>Name</span><span>Position</span><span>Visible</span><span>Products</span>
+    </div>
+    {% for f in formset %}
+    <div class="grid grid-cols-2 sm:grid-cols-[1fr_100px_90px_80px] gap-4 px-4 py-3 items-center border-b border-outline-variant last:border-0 {% if not f.instance.pk %}bg-surface-container-low{% endif %}">
+      {% for h in f.hidden_fields %}{{ h }}{% endfor %}
+      <div class="col-span-2 sm:col-span-1">
+        <label class="sr-only" for="{{ f.name.id_for_label }}">Name</label>{{ f.name }}
+        {% if not f.instance.pk %}<p class="text-[11px] text-on-surface-variant mt-1">Add a new category here</p>{% endif %}
+        {% for e in f.name.errors %}<p class="text-[12px] text-error">{{ e }}</p>{% endfor %}
+      </div>
+      <div><label class="sr-only" for="{{ f.position.id_for_label }}">Position</label>{{ f.position }}</div>
+      <label class="flex items-center gap-2 text-[13px] font-sans">{{ f.is_active }} <span class="sm:sr-only">Visible</span></label>
+      <span class="font-sans text-[13px] text-on-surface-variant">{{ f.instance.product_count|default:"—" }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <button type="submit" class="btn-primary mt-6">Save categories</button>
+</form>
+{% endblock %}

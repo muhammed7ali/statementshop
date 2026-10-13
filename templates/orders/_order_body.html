@@ -1,0 +1,40 @@
+{% load shop_tags %}
+<div class="grid md:grid-cols-[1fr_320px] gap-10">
+  <div>
+    <div class="border border-outline-variant">
+      {% for item in order.items.all %}
+      <div class="flex gap-4 p-4 {% if not forloop.last %}border-b border-outline-variant{% endif %}">
+        <div class="w-16 h-20 shrink-0 bg-surface-container overflow-hidden">{% if item.image_url %}<img src="{{ item.image_url }}" alt="" class="w-full h-full object-cover">{% endif %}</div>
+        <div class="flex-1 min-w-0">
+          <p class="font-sans text-[14px] text-on-surface">{{ item.product_name }}</p>
+          <p class="font-sans text-[12px] text-on-surface-variant">{{ item.variant_label }} · Qty {{ item.quantity }}</p>
+        </div>
+        <span class="font-sans text-[14px] text-on-surface">{{ item.line_total|inr }}</span>
+      </div>
+      {% endfor %}
+      <div class="p-4 bg-surface-container-low space-y-1 font-sans text-[14px]">
+        <div class="flex justify-between text-on-surface-variant"><span>Subtotal</span><span>{{ order.subtotal|inr }}</span></div>
+        <div class="flex justify-between text-on-surface-variant"><span>Shipping</span><span>{% if order.shipping_cost %}{{ order.shipping_cost|inr }}{% else %}Free{% endif %}</span></div>
+        <div class="flex justify-between text-on-surface font-semibold pt-2"><span>Total</span><span>{{ order.total|inr }}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="space-y-6 font-sans text-[14px]">
+    <div>
+      <p class="sm-label">Ship to</p>
+      <address class="not-italic text-on-surface-variant leading-relaxed">
+        {{ order.full_name }}<br>{{ order.address_line1 }}<br>{% if order.address_line2 %}{{ order.address_line2 }}<br>{% endif %}{{ order.city }}, {{ order.state }} {{ order.pincode }}<br>{{ order.phone }}
+      </address>
+    </div>
+    <div>
+      <p class="sm-label">Payment</p>
+      <p class="text-on-surface-variant">{{ order.get_payment_method_display }}{% if order.paid_at %}<br>Paid {{ order.paid_at|date:"j M Y, g:i a" }}{% endif %}</p>
+    </div>
+    {% if order.tracking_number %}
+    <div>
+      <p class="sm-label">Tracking</p>
+      <p class="text-on-surface-variant">{{ order.courier }} {{ order.tracking_number }}</p>
+    </div>
+    {% endif %}
+  </div>
+</div>

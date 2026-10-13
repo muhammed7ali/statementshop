@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets.json
+local_settings.py
+media/
+staticfiles/
+tools/tailwindcss*
+.DS_Store

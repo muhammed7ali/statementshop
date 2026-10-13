@@ -1,0 +1,41 @@
+{% extends "dashboard/base.html" %}
+{% load shop_tags %}
+{% block dash_content %}
+<div class="flex justify-between items-start mb-8 flex-wrap gap-4">
+  <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">Products</h1>
+  <a href="{% url 'dashboard:product_new' %}" class="btn-primary"><span class="material-symbols-outlined text-[18px]">add</span> Add product</a>
+</div>
+<form method="get" class="mb-6 max-w-md flex gap-3 items-end">
+  <div class="flex-1"><label class="sm-label" for="q">Search</label><input id="q" name="q" value="{{ q }}" class="sm-input" placeholder="Name, SKU or category"></div>
+  <button class="btn-secondary py-3" type="submit">Search</button>
+</form>
+<div class="overflow-x-auto border border-outline-variant">
+  <table class="w-full font-sans text-[13px]">
+    <thead><tr class="border-b border-outline-variant text-left text-label-caps tracking-[0.1em] uppercase text-on-surface-variant">
+      <th class="py-3 px-4">Product</th><th class="py-3 px-4">Category</th><th class="py-3 px-4">Price</th><th class="py-3 px-4">Stock</th><th class="py-3 px-4">Status</th><th class="py-3 px-4"></th>
+    </tr></thead>
+    <tbody>
+    {% for p in page %}
+      <tr class="border-b border-outline-variant last:border-0">
+        <td class="py-3 px-4"><div class="flex items-center gap-3">
+          <div class="w-10 h-12 bg-surface-container overflow-hidden shrink-0">{% if p.main_image_url %}<img src="{{ p.main_image_url }}" alt="" class="w-full h-full object-cover">{% endif %}</div>
+          <div><a class="text-on-surface font-semibold hover:underline" href="{% url 'dashboard:product_edit' p.pk %}">{{ p.name }}</a>{% if p.sku %}<br><span class="text-[11px] text-on-surface-variant">{{ p.sku }}</span>{% endif %}</div>
+        </div></td>
+        <td class="py-3 px-4 text-on-surface-variant">{{ p.category.name }}</td>
+        <td class="py-3 px-4">{{ p.price|inr }}</td>
+        <td class="py-3 px-4 {% if not p.stock_sum %}text-error{% else %}text-on-surface-variant{% endif %}">{{ p.stock_sum|default:0 }}</td>
+        <td class="py-3 px-4">{% if p.is_active %}<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] uppercase tracking-wide">Visible</span>{% else %}<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] uppercase tracking-wide">Hidden</span>{% endif %}</td>
+        <td class="py-3 px-4 text-right whitespace-nowrap">
+          <a href="{% url 'dashboard:product_edit' p.pk %}" class="inline-block align-middle text-on-surface-variant hover:text-primary" aria-label="Edit {{ p.name }}"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+          <form class="inline" method="post" action="{% url 'dashboard:product_toggle' p.pk %}">{% csrf_token %}<button class="align-middle text-on-surface-variant hover:text-primary px-1" type="submit" aria-label="{% if p.is_active %}Hide{% else %}Show{% endif %} {{ p.name }}"><span class="material-symbols-outlined text-[18px]">{% if p.is_active %}visibility_off{% else %}visibility{% endif %}</span></button></form>
+          <form class="inline" method="post" action="{% url 'dashboard:product_delete' p.pk %}" data-confirm="Delete “{{ p.name }}” permanently? Past orders keep their details.">{% csrf_token %}<button class="align-middle text-on-surface-variant hover:text-error" type="submit" aria-label="Delete {{ p.name }}"><span class="material-symbols-outlined text-[18px]">delete</span></button></form>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="py-10 text-center text-on-surface-variant">No products found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "partials/_pagination.html" with querystring=request.GET.urlencode %}
+{% endblock %}

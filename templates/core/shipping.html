@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}Shipping &amp; Returns — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="max-w-2xl mx-auto px-margin-mobile pt-32 pb-24 font-sans text-body-md text-on-surface-variant space-y-4">
+  <h1 class="font-display text-headline-lg-mobile text-on-surface mb-6">Shipping &amp; Returns</h1>
+  <p class="bg-secondary-container text-on-secondary-container px-4 py-3 text-[13px]"><strong>Shop owner:</strong> confirm these details match how you actually operate, then edit <code>templates/core/shipping.html</code>.</p>
+  <h2 class="font-display text-headline-md text-on-surface pt-4">Shipping</h2>
+  <p>Free shipping on orders over {{ FREE_SHIPPING_THRESHOLD|inr }}. Smaller orders have a flat shipping charge shown at checkout. You'll receive an email with tracking details once your order ships.</p>
+  <h2 class="font-display text-headline-md text-on-surface pt-4">Returns &amp; exchanges</h2>
+  <p>[Describe the return window, condition requirements and how to start a return.]</p>
+  <h2 class="font-display text-headline-md text-on-surface pt-4">Refunds</h2>
+  <p>[Describe how and when refunds are issued.]</p>
+</section>
+{% endblock %}

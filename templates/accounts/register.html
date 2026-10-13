@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Create account — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="w-full max-w-md mx-auto px-margin-mobile pt-36 pb-24">
+  <div class="text-center mb-10">
+    <h1 class="font-display text-headline-lg-mobile text-on-surface mb-2">Create account</h1>
+    <p class="font-sans text-body-md text-on-surface-variant">Faster checkout and order tracking.</p>
+  </div>
+  <form method="post" class="space-y-6" novalidate>
+    {% csrf_token %}
+    {% include "partials/_field.html" with field=form.full_name %}
+    {% include "partials/_field.html" with field=form.email %}
+    {% include "partials/_field.html" with field=form.password1 %}
+    {% include "partials/_field.html" with field=form.password2 %}
+    <button type="submit" class="btn-primary w-full">Create account</button>
+  </form>
+  <p class="text-center font-sans text-[13px] text-on-surface-variant mt-8">Already have an account? <a class="text-on-surface underline" href="{% url 'accounts:login' %}">Sign in</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+Hi {{ order.full_name }},
+
+Thank you for your order with {{ shop }}. We've received your payment and are getting your order ready.
+
+Order {{ order.number }}
+{% for item in order.items.all %}- {{ item.product_name }} ({{ item.variant_label }}) x {{ item.quantity }} — Rs. {{ item.line_total }}
+{% endfor %}
+Subtotal: Rs. {{ order.subtotal }}
+Shipping: Rs. {{ order.shipping_cost }}
+Total paid: Rs. {{ order.total }}
+
+Shipping to:
+{{ order.full_name }}
+{{ order.address_line1 }}{% if order.address_line2 %}, {{ order.address_line2 }}{% endif %}
+{{ order.city }}, {{ order.state }} {{ order.pincode }}
+
+You can view your order any time here:
+{{ order_url }}
+
+— {{ shop }}

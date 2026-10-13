@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My details — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="w-full max-w-md mx-auto px-margin-mobile pt-36 pb-24">
+  <a href="{% url 'orders:list' %}" class="font-sans text-[13px] text-on-surface-variant inline-flex items-center gap-1 mb-6"><span class="material-symbols-outlined text-[16px]">arrow_back</span> My orders</a>
+  <h1 class="font-display text-headline-lg-mobile text-on-surface mb-8">My details</h1>
+  <form method="post" class="space-y-6" novalidate>
+    {% csrf_token %}
+    <div><p class="sm-label">Email</p><p class="font-sans text-[15px] text-on-surface">{{ user.email }}</p></div>
+    {% include "partials/_field.html" with field=form.first_name %}
+    {% include "partials/_field.html" with field=form.last_name %}
+    {% include "partials/_field.html" with field=form.phone %}
+    <button type="submit" class="btn-primary w-full">Save</button>
+  </form>
+</section>
+{% endblock %}

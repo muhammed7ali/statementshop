@@ -1,0 +1,6 @@
+<div class="{{ wrapper }}">
+  <label class="sm-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<p class="text-[12px] text-on-surface-variant mt-1">{{ field.help_text }}</p>{% endif %}
+  {% for error in field.errors %}<p class="text-[12px] text-error mt-1" role="alert">{{ error }}</p>{% endfor %}
+</div>

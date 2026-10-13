@@ -1,0 +1,9 @@
+<div class="variant-row border border-outline-variant p-3 grid grid-cols-2 md:grid-cols-[1fr_1fr_auto_100px_auto] gap-3 items-end">
+  {% for h in f.hidden_fields %}{{ h }}{% endfor %}
+  <div><label class="sm-label" for="{{ f.size.id_for_label }}">Size</label>{{ f.size }}{% for e in f.size.errors %}<p class="text-[12px] text-error">{{ e }}</p>{% endfor %}</div>
+  <div><label class="sm-label" for="{{ f.color_name.id_for_label }}">Colour</label>{{ f.color_name }}</div>
+  <div><label class="sm-label" for="{{ f.color_hex.id_for_label }}">Swatch</label>{{ f.color_hex }}</div>
+  <div><label class="sm-label" for="{{ f.stock.id_for_label }}">Stock</label>{{ f.stock }}{% for e in f.stock.errors %}<p class="text-[12px] text-error">{{ e }}</p>{% endfor %}</div>
+  <label class="flex items-center gap-1 text-[12px] font-sans text-error pb-2">{{ f.DELETE }} Remove</label>
+  {% if f.non_field_errors %}<p class="col-span-full text-[12px] text-error">{{ f.non_field_errors.0 }}</p>{% endif %}
+</div>

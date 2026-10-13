@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}Order {{ order.number }} — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="max-w-4xl mx-auto px-margin-mobile pt-32 pb-24">
+  <div class="text-center mb-12">
+    {% if order.is_paid %}
+      <span class="material-symbols-outlined text-5xl text-secondary mb-4">check_circle</span>
+      <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Thank you — order confirmed</h1>
+      <p class="font-sans text-body-md text-on-surface-variant">A confirmation has been sent to {{ order.email }}.</p>
+    {% elif order.status == "cancelled" %}
+      <span class="material-symbols-outlined text-5xl text-outline mb-4">cancel</span>
+      <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">This order was cancelled</h1>
+    {% else %}
+      <span class="material-symbols-outlined text-5xl text-outline mb-4">hourglass_top</span>
+      <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Order received</h1>
+      {% if order.payment_method == "upi" and order.upi_reference %}
+        <p class="font-sans text-body-md text-on-surface-variant">We've got your payment reference and will confirm your order by email once it's verified.</p>
+      {% else %}
+        <p class="font-sans text-body-md text-on-surface-variant mb-6">Your payment hasn't been completed yet.</p>
+        <a href="{% url 'orders:pay' order.public_id %}" class="btn-primary">Complete payment</a>
+      {% endif %}
+    {% endif %}
+    <p class="font-sans text-[13px] text-on-surface-variant mt-4">Order <strong class="text-on-surface">{{ order.number }}</strong> · {{ order.created_at|date:"j M Y" }} ·
+      <span class="px-2 py-1 text-[10px] uppercase tracking-widest {% status_classes order.status %}">{{ order.get_status_display }}</span></p>
+  </div>
+  {% include "orders/_order_body.html" %}
+  <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+    {% if user.is_authenticated %}<a href="{% url 'orders:list' %}" class="btn-primary">My orders</a>{% endif %}
+    <a href="{% url 'catalog:list' %}" class="btn-secondary">Continue shopping</a>
+  </div>
+</section>
+{% endblock %}

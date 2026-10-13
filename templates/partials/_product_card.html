@@ -1,0 +1,11 @@
+{% load shop_tags %}
+<a href="{{ product.get_absolute_url }}" class="product-card group block {{ extra_class }}">
+  <div class="product-card__media relative">
+    {% if product.main_image_url %}<img src="{{ product.main_image_url }}" alt="{{ product.name }}" loading="lazy" width="600" height="800">{% endif %}
+    {% if not product.available %}<span class="absolute top-2 left-2 bg-surface text-on-surface text-[10px] font-sans tracking-widest uppercase px-2 py-1">Sold out</span>{% endif %}
+  </div>
+  <div class="pt-3">
+    <p class="product-card__title font-sans text-[14px] text-on-surface">{{ product.name }}</p>
+    <p class="font-sans text-[13px] text-on-surface-variant">{{ product.price|inr }}</p>
+  </div>
+</a>

@@ -1,0 +1,74 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block dash_content %}
+<a href="{% url 'dashboard:products' %}" class="font-sans text-[13px] text-on-surface-variant inline-flex items-center gap-1 mb-6"><span class="material-symbols-outlined text-[16px]">arrow_back</span> All products</a>
+<h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">{% if product %}Edit product{% else %}Add a product{% endif %}</h1>
+<p class="font-sans text-body-md text-on-surface-variant mb-10">Changes go live on the shop as soon as you save.</p>
+
+<form method="post" enctype="multipart/form-data" class="space-y-12 max-w-3xl" novalidate>
+  {% csrf_token %}
+  {{ variants.management_form }}{{ images.management_form }}
+
+  <section>
+    <h2 class="font-display text-headline-md text-on-surface mb-5">Basics</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      {% include "partials/_field.html" with field=form.name wrapper="md:col-span-2" %}
+      {% include "partials/_field.html" with field=form.category %}
+      {% include "partials/_field.html" with field=form.subcategory %}
+      {% include "partials/_field.html" with field=form.price %}
+      {% include "partials/_field.html" with field=form.sku %}
+      <label class="flex items-center gap-3 font-sans text-[14px]">{{ form.is_featured }} Feature on the homepage</label>
+      <label class="flex items-center gap-3 font-sans text-[14px]">{{ form.is_active }} Visible in the shop</label>
+    </div>
+    <p class="font-sans text-[12px] text-on-surface-variant mt-3">Need a new category? <a class="underline" href="{% url 'dashboard:categories' %}">Manage categories</a>.</p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-headline-md text-on-surface mb-5">Description</h2>
+    {% include "partials/_field.html" with field=form.description %}
+    <div class="mt-5">{% include "partials/_field.html" with field=form.details %}</div>
+    <p class="font-sans text-[12px] text-on-surface-variant mt-1">One detail per line — shown as a bullet list on the product page.</p>
+  </section>
+
+  <section>
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="font-display text-headline-md text-on-surface">Sizes, colours &amp; stock</h2>
+      <button type="button" class="btn-secondary py-2 px-4 text-[11px]" data-add-row="variants">+ Add row</button>
+    </div>
+    <p class="font-sans text-[12px] text-on-surface-variant mb-4">One row for each size (and colour). Stock is tracked per row — set it to 0 to show a size as sold out. For products without sizes, use “One Size”.</p>
+    {% if variants.non_form_errors %}<p class="text-[13px] text-error mb-3" role="alert">{{ variants.non_form_errors.0 }}</p>{% endif %}
+    <div id="variants-rows" class="space-y-3">
+      {% for f in variants.forms %}{% include "dashboard/_variant_row.html" with f=f %}{% endfor %}
+    </div>
+    <template id="variants-template">{% include "dashboard/_variant_row.html" with f=variants.empty_form %}</template>
+  </section>
+
+  <section>
+    <h2 class="font-display text-headline-md text-on-surface mb-2">Photos</h2>
+    <p class="font-sans text-[12px] text-on-surface-variant mb-4">The image with the lowest order number is the main photo. JPG/PNG/WebP, up to 5 MB each.</p>
+    {% if images.forms %}
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+      {% for f in images.forms %}
+      <div class="border border-outline-variant p-2">
+        {% for h in f.hidden_fields %}{{ h }}{% endfor %}
+        <div class="aspect-square bg-surface-container overflow-hidden mb-2">{% if f.instance.url %}<img src="{{ f.instance.url }}" alt="" class="w-full h-full object-cover">{% endif %}</div>
+        <div class="flex items-end gap-2">
+          <div class="flex-1"><label class="sm-label" for="{{ f.position.id_for_label }}">Order</label>{{ f.position }}</div>
+          <label class="flex items-center gap-1 text-[12px] font-sans text-error pb-2">{{ f.DELETE }} Remove</label>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <label for="new-images" class="btn-secondary cursor-pointer"><span class="material-symbols-outlined text-[18px]">add_photo_alternate</span> Upload photos</label>
+    <input type="file" id="new-images" name="new_images" accept="image/*" multiple class="sr-only">
+    <div id="new-images-preview" class="grid grid-cols-3 sm:grid-cols-4 gap-3 mt-4"></div>
+  </section>
+
+  <div class="flex gap-4 pt-6 border-t border-outline-variant">
+    <button type="submit" class="btn-primary">{% if product %}Save changes{% else %}Save product{% endif %}</button>
+    <a href="{% url 'dashboard:products' %}" class="btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/dashboard.js' %}" defer></script>{% endblock %}

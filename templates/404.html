@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page not found — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="w-full max-w-lg mx-auto px-margin-mobile pt-40 pb-32 text-center">
+  <p class="font-display text-display-lg text-on-surface leading-none mb-4">404</p>
+  <h1 class="font-display text-headline-md text-on-surface mb-3">This page doesn't exist.</h1>
+  <p class="font-sans text-body-md text-on-surface-variant mb-8">The piece you're looking for may have moved or is no longer part of the collection.</p>
+  <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <a href="{% url 'core:home' %}" class="btn-primary">Back to home</a>
+    <a href="{% url 'catalog:list' %}" class="btn-secondary">Browse the collection</a>
+  </div>
+</section>
+{% endblock %}
