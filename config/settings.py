@@ -31,6 +31,15 @@ if _render_host:
     ALLOWED_HOSTS.append(_render_host)
     CSRF_TRUSTED_ORIGINS.append(f"https://{_render_host}")
 
+# Vercel provides deployment and production hostnames without a scheme.
+for _vercel_host in (
+    config("VERCEL_URL", default=""),
+    config("VERCEL_PROJECT_PRODUCTION_URL", default=""),
+):
+    if _vercel_host:
+        ALLOWED_HOSTS.append(_vercel_host)
+        CSRF_TRUSTED_ORIGINS.append(f"https://{_vercel_host}")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",

@@ -55,6 +55,9 @@ See `.env.example` for every setting. The important ones:
 | `CLOUDINARY_URL` | Product photo storage in production |
 | `OWNER_EMAIL`, `OWNER_PASSWORD` | First-deploy bootstrap of the owner login (then delete `OWNER_PASSWORD`) |
 
+On Vercel, the deployment and production hostnames are added automatically from Vercel's system environment variables.
+For a custom domain, also add its hostname to `ALLOWED_HOSTS` and its `https://` origin to `CSRF_TRUSTED_ORIGINS`.
+
 ## 3. Starting with a clean shop
 
 `python manage.py seed_demo --clear` removes the demo products and categories. Then use the dashboard to add real ones.
