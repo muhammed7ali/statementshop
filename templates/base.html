@@ -1,0 +1,31 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SHOP_NAME }} — Architectural Luxury{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ SHOP_NAME }} — considered menswear: tailored coats, structured knitwear and refined accessories.{% endblock %}">
+  <meta property="og:site_name" content="{{ SHOP_NAME }}">
+  <meta property="og:title" content="{% block og_title %}{{ SHOP_NAME }}{% endblock %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  {% block head_extra %}{% endblock %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden min-h-screen flex flex-col">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2">Skip to content</a>
+  {% block header %}{% include "partials/_header.html" %}{% endblock %}
+  {% include "partials/_messages.html" %}
+  <main id="main" class="flex-grow {% block main_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  {% block footer %}{% include "partials/_footer.html" %}{% endblock %}
+  {% block cart_shell %}{% include "cart/_drawer_shell.html" %}{% endblock %}
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

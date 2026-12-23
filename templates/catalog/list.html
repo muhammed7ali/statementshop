@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}{{ title }} — {{ SHOP_NAME }}{% endblock %}
+{% block meta_description %}Browse {{ title|lower }} at {{ SHOP_NAME }}.{% endblock %}
+{% block content %}
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-32 pb-8">
+  <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-on-surface-variant mb-2">Collection</p>
+  <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">{{ title }}</h1>
+</section>
+
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-16 md:pb-[128px]">
+  <div class="flex flex-col md:flex-row gap-10">
+    {% with sort_param=current_sort size_param=current_size %}
+    <aside class="md:w-56 shrink-0">
+      <details class="md:hidden border border-outline-variant mb-2">
+        <summary class="btn-secondary border-0 cursor-pointer list-none"><span class="material-symbols-outlined text-[18px]">tune</span> Filter &amp; sort</summary>
+        <div class="p-4">{% include "catalog/_filters.html" %}</div>
+      </details>
+      <div class="hidden md:block sticky top-28">{% include "catalog/_filters.html" %}</div>
+    </aside>
+    {% endwith %}
+
+    <div class="flex-1">
+      <p class="font-sans text-[13px] text-on-surface-variant mb-6">{{ page.paginator.count }} item{{ page.paginator.count|pluralize }}</p>
+      {% if page.object_list %}
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {% for product in page %}{% include "partials/_product_card.html" %}{% endfor %}
+      </div>
+      {% include "partials/_pagination.html" %}
+      {% else %}
+      <div class="text-center py-24">
+        <p class="font-display text-headline-md text-on-surface mb-2">No pieces match those filters.</p>
+        <a href="{% if category %}{{ category.get_absolute_url }}{% else %}{% url 'catalog:list' %}{% endif %}" class="btn-secondary mt-4">Clear filters</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

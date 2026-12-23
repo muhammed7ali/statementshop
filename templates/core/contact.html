@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Contact — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="max-w-4xl mx-auto px-margin-mobile pt-32 pb-24 grid md:grid-cols-2 gap-12">
+  <div>
+    <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Contact us</h1>
+    <p class="font-sans text-body-md text-on-surface-variant mb-8">Questions about an order, sizing or a piece? Send us a message.</p>
+    <div class="space-y-3 font-sans text-[14px] text-on-surface-variant">
+      {% if SHOP_EMAIL %}<p><span class="sm-label">Email</span>{{ SHOP_EMAIL }}</p>{% endif %}
+      {% if SHOP_PHONE %}<p><span class="sm-label">Phone</span>{{ SHOP_PHONE }}</p>{% endif %}
+      {% if SHOP_ADDRESS %}<p><span class="sm-label">Address</span>{{ SHOP_ADDRESS }}</p>{% endif %}
+    </div>
+  </div>
+  <form method="post" class="space-y-6" novalidate>
+    {% csrf_token %}
+    <div class="hidden" aria-hidden="true">{{ form.website }}</div>
+    {% include "partials/_field.html" with field=form.name %}
+    {% include "partials/_field.html" with field=form.email %}
+    {% include "partials/_field.html" with field=form.message %}
+    <button type="submit" class="btn-primary w-full">Send message</button>
+  </form>
+</section>
+{% endblock %}

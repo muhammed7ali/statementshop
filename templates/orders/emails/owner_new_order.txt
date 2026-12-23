@@ -1,0 +1,10 @@
+New paid order {{ order.number }} — Rs. {{ order.total }}
+
+Customer: {{ order.full_name }} <{{ order.email }}>, {{ order.phone }}
+Payment: {{ order.get_payment_method_display }} {{ order.razorpay_payment_id }}{{ order.upi_reference }}
+
+{% for item in order.items.all %}- {{ item.product_name }} ({{ item.variant_label }}) x {{ item.quantity }}
+{% endfor %}
+Ship to: {{ order.address_line1 }}{% if order.address_line2 %}, {{ order.address_line2 }}{% endif %}, {{ order.city }}, {{ order.state }} {{ order.pincode }}
+
+Manage this order in the dashboard.

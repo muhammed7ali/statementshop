@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{% if q %}Search: {{ q }}{% else %}Search{% endif %} — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-32 pb-16 md:pb-[128px]">
+  <div class="max-w-xl mx-auto mb-12 text-center">
+    <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Search</h1>
+    <form method="get" action="{% url 'catalog:search' %}" role="search" class="relative">
+      <input name="q" value="{{ q }}" type="search" placeholder="Search coats, boots, accessories…" class="sm-input text-center text-[18px]" aria-label="Search products" {% if not q %}autofocus{% endif %}>
+      <button type="submit" aria-label="Search" class="absolute right-2 top-2 text-on-surface-variant"><span class="material-symbols-outlined">search</span></button>
+    </form>
+  </div>
+
+  {% if q %}
+    <p class="text-center font-sans text-[13px] text-on-surface-variant mb-8">{{ page.paginator.count }} result{{ page.paginator.count|pluralize }} for “{{ q }}”</p>
+    {% if page.object_list %}
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        {% for product in page %}{% include "partials/_product_card.html" %}{% endfor %}
+      </div>
+      {% include "partials/_pagination.html" %}
+    {% else %}
+      <div class="text-center py-16">
+        <span class="material-symbols-outlined text-4xl text-outline-variant mb-4">search_off</span>
+        <p class="font-display text-headline-md text-on-surface mb-2">Nothing matched your search.</p>
+        <p class="font-sans text-body-md text-on-surface-variant mb-6">Try a different word, or browse the whole collection.</p>
+        <a href="{% url 'catalog:list' %}" class="btn-secondary">Browse the collection</a>
+      </div>
+    {% endif %}
+  {% else %}
+    <p class="text-center font-sans text-[13px] text-on-surface-variant">Try “coat”, “boot”, or a category like “knitwear”.</p>
+  {% endif %}
+</section>
+{% endblock %}

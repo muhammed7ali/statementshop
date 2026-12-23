@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% load static shop_tags %}
+{% block title %}{{ collab.name }} × {{ SHOP_NAME }}{% endblock %}
+{% block meta_description %}{{ collab.meta_description|default:collab.heading }}{% endblock %}
+{% block og_title %}{{ collab.name }} × {{ SHOP_NAME }}{% endblock %}
+{% block head_extra %}{% if collab.backdrop_url %}<meta property="og:image" content="{{ collab.backdrop_url }}">{% endif %}{% endblock %}
+
+{% block content %}
+<!-- ============ HERO: the hanging rail ============ -->
+<section id="rail" class="stowers-hero" aria-label="{{ collab.name }} collection rail" data-add-url="{% url 'cart:add' %}">
+  {% if collab.backdrop_url %}<img src="{{ collab.backdrop_url }}" alt="" class="absolute inset-0 w-full h-full object-cover -z-20" fetchpriority="high">{% endif %}
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-primary/70 via-primary/30 to-primary/85"></div>
+  <div class="absolute inset-0 -z-10 bg-secondary/15 mix-blend-multiply"></div>
+
+  <div class="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-28 md:pt-32">
+    <div class="flex items-start justify-between gap-6">
+      <div>
+        <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-white/80 flex items-center gap-3 flex-wrap">
+          {{ collab.kicker }}{% if collab.kicker and collab.kicker_detail %}<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed" aria-hidden="true"></span>{% endif %}<span class="text-white/60">{{ collab.kicker_detail }}</span>
+        </p>
+        <h1 class="font-display text-headline-lg-mobile md:text-display-lg text-white mt-3 max-w-3xl">{{ collab.heading }}</h1>
+      </div>
+      <div class="hidden md:flex flex-col items-end gap-1 pt-2 shrink-0 text-right">
+        <span class="font-display italic text-2xl text-white leading-none">{{ collab.name }}<sup class="text-[10px] ml-0.5">™</sup></span>
+        {% if collab.byline %}<span class="font-sans text-[10px] tracking-[0.15em] uppercase text-white/60">{{ collab.byline }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if entries %}
+  <div class="rail-stage">
+    <svg class="rail-cable" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M-50 40 Q 800 110 1650 35" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="7" vector-effect="non-scaling-stroke" transform="translate(0 5)"/>
+      <path d="M-50 40 Q 800 110 1650 35" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <div class="rail-scroll" tabindex="0" role="region" aria-label="Scrollable rail of {{ entries|length }} garments. Use the arrow keys to move along it.">
+      <ul class="rail-track">
+        {% for e in entries %}
+        <li class="rail-item" data-index="{{ e.index }}">
+          <div class="rail-hang">
+            <button type="button" class="rail-btn" data-open="{{ e.index }}" aria-label="Inspect {{ e.data.name }}, {{ e.data.price }}{% if e.data.soldOut %}, sold out{% endif %}">
+              <span class="rail-swing">
+                <span class="rail-tag">{{ e.data.price }}</span>
+                <span class="rail-img-wrap">
+                  <img class="rail-img" src="{{ e.data.views.rail }}" alt="{{ e.data.name }}, {{ e.data.colour }}" draggable="false">
+                  {% if e.data.views.front %}<img class="rail-img rail-img--front" src="{{ e.data.views.front }}" alt="" draggable="false" loading="lazy">{% endif %}
+                </span>
+              </span>
+              <span class="rail-label">
+                <span class="rail-label__name">{{ e.data.name }}</span>
+                <span class="rail-label__meta">{{ forloop.counter|stringformat:"02d" }} / {{ e.data.colour }}{% if e.data.soldOut %} · Sold out{% endif %}</span>
+              </span>
+            </button>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-10 md:pb-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex items-center gap-4 min-w-0" aria-live="polite">
+        <span class="w-2 h-2 rounded-full bg-secondary-fixed shrink-0" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <p id="rail-current-name" class="font-display text-[18px] text-white truncate">{{ entries.0.data.name }}</p>
+          <p id="rail-current-sub" class="font-sans text-[11px] tracking-wide uppercase text-white/60 truncate">{{ entries.0.data.tagline }}</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 self-start md:self-auto bg-black/30 backdrop-blur-md px-3 py-2">
+        <button type="button" id="rail-prev" class="w-10 h-10 flex items-center justify-center text-white hover:bg-white/10 transition-colors" aria-label="Previous garment"><span class="material-symbols-outlined">arrow_back</span></button>
+        <div class="flex items-center gap-2" role="group" aria-label="Choose a garment">
+          {% for e in entries %}<button type="button" class="rail-dot" data-dot="{{ e.index }}" aria-label="Go to {{ e.data.name }}"></button>{% endfor %}
+        </div>
+        <button type="button" id="rail-next" class="w-10 h-10 flex items-center justify-center text-white hover:bg-white/10 transition-colors" aria-label="Next garment"><span class="material-symbols-outlined">arrow_forward</span></button>
+      </div>
+
+      <button type="button" id="rail-inspect" class="btn-primary bg-white text-primary border-white hover:bg-transparent hover:text-white self-start md:self-auto">
+        <span class="material-symbols-outlined text-[18px]">pageview</span> Inspect silhouette
+      </button>
+    </div>
+  </div>
+  {% else %}
+  <div class="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-24 text-white/80 font-sans">The rail is being restocked — please check back soon.</div>
+  {% endif %}
+</section>
+
+<!-- ============ PHILOSOPHY ============ -->
+{% if collab.philosophy_title %}
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-[128px] grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+  <div class="md:col-span-7">
+    <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-on-surface-variant mb-4">{{ collab.philosophy_eyebrow }}</p>
+    <h2 class="font-display text-headline-lg-mobile md:text-display-lg text-on-surface leading-[1.02] mb-8">{{ collab.philosophy_title }}</h2>
+    <p class="font-sans text-body-lg text-on-surface-variant max-w-xl mb-10">{{ collab.philosophy_text }}</p>
+    {% if stats %}
+    <div class="flex flex-wrap gap-x-10 gap-y-6">
+      {% for s in stats %}
+      <div class="{% if not forloop.first %}md:border-l md:border-outline-variant md:pl-10{% endif %}">
+        <p class="font-display text-headline-md text-on-surface">{{ s.value }}</p>
+        <p class="font-sans text-[10px] tracking-[0.12em] uppercase text-on-surface-variant mt-1">{{ s.label }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if collab.editorial_url %}
+  <div class="md:col-span-5 relative">
+    <div class="aspect-[4/5] overflow-hidden bg-surface-container ambient-shadow">
+      <img src="{{ collab.editorial_url }}" alt="" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    {% if collab.editorial_badge %}
+    <div class="absolute -bottom-6 -left-4 md:-left-8 w-28 h-28 rounded-full bg-secondary-fixed text-primary flex flex-col items-center justify-center text-center shadow-lg">
+      <span class="font-display italic text-[17px] leading-none">{{ collab.name }}</span>
+      <span class="font-sans text-[9px] tracking-[0.15em] uppercase mt-1">{{ collab.editorial_badge }}</span>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<!-- ============ ARCHIVE GRID ============ -->
+{% if entries %}
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-16 md:pb-[128px]" aria-labelledby="archive-title">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <div>
+      <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-on-surface-variant mb-3">{{ collab.archive_eyebrow }}</p>
+      <h2 id="archive-title" class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">{{ collab.archive_title }}</h2>
+    </div>
+    {% if tags %}
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter garments">
+      <button type="button" class="chip is-active" data-filter="" aria-pressed="true">All</button>
+      {% for t in tags %}<button type="button" class="chip" data-filter="{{ t }}" aria-pressed="false">{{ t|title }}</button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-3 gap-x-4 md:gap-x-8 gap-y-10">
+    {% for e in entries %}
+    <button type="button" class="archive-card group text-left" data-open="{{ e.index }}" data-tags="{{ e.data.tags|join:',' }}" aria-label="Inspect {{ e.data.name }}, {{ e.data.price }}">
+      <span class="block relative aspect-[4/5] bg-surface-container-low overflow-hidden ambient-shadow">
+        <img src="{% firstof e.item.product.main_image_url e.data.views.rail %}" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+        {% if e.data.badge %}<span class="absolute top-3 left-3 bg-primary text-on-primary font-sans text-[9px] tracking-[0.15em] uppercase px-2 py-1">{{ e.data.badge }}</span>{% endif %}
+        {% if e.data.soldOut %}<span class="absolute top-3 right-3 bg-surface text-on-surface font-sans text-[9px] tracking-[0.15em] uppercase px-2 py-1">Sold out</span>{% endif %}
+        <span class="absolute bottom-3 right-3 bg-surface-container-lowest text-on-surface font-sans text-[12px] px-2 py-1">{{ e.data.price }}</span>
+      </span>
+      <span class="flex justify-between items-baseline gap-3 mt-4 pb-2 border-b border-outline-variant">
+        <span class="font-display text-[18px] text-on-surface group-hover:text-secondary transition-colors">{{ e.data.name }}</span>
+        <span class="font-sans text-[10px] tracking-[0.12em] uppercase text-on-surface-variant shrink-0">{{ e.data.colour }}</span>
+      </span>
+      <span class="block font-sans text-[13px] text-on-surface-variant mt-2">{{ e.data.tagline }}</span>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ INSPECTOR PANEL ============ -->
+<div id="insp-backdrop" class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-400" data-insp-close></div>
+<aside id="inspector" inert class="fixed top-0 left-0 h-full w-full sm:w-[440px] z-50 bg-surface-container-lowest/95 backdrop-blur-xl shadow-2xl -translate-x-full transition-transform duration-400 flex flex-col" role="dialog" aria-modal="true" aria-labelledby="insp-name">
+  <div class="flex items-center justify-between px-6 h-20 border-b border-outline-variant shrink-0">
+    <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-on-surface-variant">Inspect silhouette</p>
+    <button type="button" id="insp-close" aria-label="Close" class="text-primary" data-insp-close><span class="material-symbols-outlined">close</span></button>
+  </div>
+  <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+    <div class="bg-surface-container-low aspect-[4/3] flex items-center justify-center overflow-hidden relative">
+      <img id="insp-img" src="" alt="" class="max-h-full max-w-full object-contain">
+      <span id="insp-badge" class="hidden absolute top-3 left-3 bg-primary text-on-primary font-sans text-[9px] tracking-[0.15em] uppercase px-2 py-1"></span>
+    </div>
+    <div id="insp-views" class="hidden flex gap-2" role="group" aria-label="Choose a view"></div>
+    <div>
+      <h2 id="insp-name" class="font-display text-headline-md text-on-surface"></h2>
+      <p id="insp-tagline" class="font-sans text-[12px] tracking-wide uppercase text-on-surface-variant mt-1"></p>
+      <p id="insp-price" class="font-display text-headline-md text-on-surface mt-3"></p>
+    </div>
+    <p id="insp-blurb" class="font-sans text-body-md text-on-surface-variant"></p>
+    <dl id="insp-specs" class="grid grid-cols-2 gap-px bg-outline-variant border border-outline-variant"></dl>
+    <div id="insp-colors-wrap" class="hidden">
+      <p class="sm-label">Colour</p>
+      <div id="insp-colors" class="flex gap-3 flex-wrap"></div>
+    </div>
+    <div>
+      <p class="sm-label">Select size</p>
+      <div id="insp-sizes" class="flex flex-wrap gap-2"></div>
+      <p id="insp-hint" class="text-[12px] font-sans mt-3 min-h-[18px]" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="px-6 py-5 border-t border-outline-variant shrink-0 space-y-3">
+    <button type="button" id="insp-add" class="btn-primary w-full">Add to bag</button>
+    <a id="insp-link" href="#" class="block text-center font-sans text-[13px] underline text-on-surface-variant hover:text-primary">View full product page</a>
+  </div>
+</aside>
+
+{{ rail_data|json_script:"rail-data" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/collab.js' %}" defer></script>{% endblock %}

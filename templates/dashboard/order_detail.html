@@ -1,0 +1,98 @@
+{% extends "dashboard/base.html" %}
+{% load shop_tags %}
+{% block dash_content %}
+<a href="{% url 'dashboard:orders' %}" class="font-sans text-[13px] text-on-surface-variant inline-flex items-center gap-1 mb-6"><span class="material-symbols-outlined text-[16px]">arrow_back</span> All orders</a>
+<div class="flex justify-between items-center flex-wrap gap-3 mb-2">
+  <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">Order {{ order.number }}</h1>
+  <span class="px-3 py-1.5 text-[11px] uppercase tracking-widest {% status_classes order.status %}">{{ order.get_status_display }}</span>
+</div>
+<p class="font-sans text-[13px] text-on-surface-variant mb-8">Placed {{ order.created_at|date:"j M Y, g:i a" }}</p>
+
+{% if order.needs_attention %}
+<div class="bg-error-container text-on-error-container px-5 py-4 font-sans text-[14px] mb-8 flex justify-between items-center gap-4 flex-wrap">
+  <span><strong>Needs your attention.</strong> See the notes below.</span>
+  <form method="post" action="{% url 'dashboard:order_action' order.number %}">{% csrf_token %}<input type="hidden" name="action" value="clear_attention"><button class="underline text-[13px]" type="submit">Mark as handled</button></form>
+</div>
+{% endif %}
+
+<div class="grid lg:grid-cols-[1fr_340px] gap-10">
+  <div class="space-y-8">
+    <div class="border border-outline-variant">
+      {% for item in order.items.all %}
+      <div class="flex gap-4 p-4 {% if not forloop.last %}border-b border-outline-variant{% endif %}">
+        <div class="w-14 h-[72px] shrink-0 bg-surface-container overflow-hidden">{% if item.image_url %}<img src="{{ item.image_url }}" alt="" class="w-full h-full object-cover">{% endif %}</div>
+        <div class="flex-1 font-sans text-[14px]"><p class="text-on-surface">{{ item.product_name }}</p><p class="text-[12px] text-on-surface-variant">{{ item.variant_label }} · Qty {{ item.quantity }} · {{ item.unit_price|inr }} each</p></div>
+        <span class="font-sans text-[14px]">{{ item.line_total|inr }}</span>
+      </div>
+      {% endfor %}
+      <div class="p-4 bg-surface-container-low space-y-1 font-sans text-[14px]">
+        <div class="flex justify-between text-on-surface-variant"><span>Subtotal</span><span>{{ order.subtotal|inr }}</span></div>
+        <div class="flex justify-between text-on-surface-variant"><span>Shipping</span><span>{{ order.shipping_cost|inr }}</span></div>
+        <div class="flex justify-between font-semibold pt-2"><span>Total</span><span>{{ order.total|inr }}</span></div>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-8 font-sans text-[14px] text-on-surface-variant">
+      <div><p class="sm-label">Customer</p>{{ order.full_name }}<br><a class="underline" href="mailto:{{ order.email }}">{{ order.email }}</a><br><a class="underline" href="tel:{{ order.phone }}">{{ order.phone }}</a></div>
+      <div><p class="sm-label">Ship to</p><address class="not-italic leading-relaxed">{{ order.address_line1 }}<br>{% if order.address_line2 %}{{ order.address_line2 }}<br>{% endif %}{{ order.city }}, {{ order.state }} {{ order.pincode }}</address></div>
+      <div><p class="sm-label">Payment</p>{{ order.get_payment_method_display }}
+        {% if order.razorpay_payment_id %}<br>Razorpay ID: {{ order.razorpay_payment_id }}{% endif %}
+        {% if order.upi_reference %}<br>UTR: <strong class="text-on-surface">{{ order.upi_reference }}</strong>{% endif %}
+        {% if order.paid_at %}<br>Paid {{ order.paid_at|date:"j M Y, g:i a" }}{% endif %}</div>
+      {% if order.tracking_number %}<div><p class="sm-label">Shipment</p>{{ order.courier }}<br>{{ order.tracking_number }}</div>{% endif %}
+    </div>
+
+    <div>
+      <p class="sm-label">Notes</p>
+      {% if order.notes %}<p class="font-sans text-[13px] text-on-surface-variant mb-4">{{ order.notes|linebreaksbr }}</p>{% endif %}
+      <form method="post" action="{% url 'dashboard:order_action' order.number %}" class="flex gap-3 items-end">
+        {% csrf_token %}<input type="hidden" name="action" value="note">
+        <input name="note" class="sm-input" placeholder="Add an internal note" maxlength="500">
+        <button class="btn-secondary py-3" type="submit">Add</button>
+      </form>
+    </div>
+  </div>
+
+  <aside class="space-y-6">
+    {% if order.status == "pending" %}
+    <div class="border border-outline-variant p-5">
+      <p class="font-display text-headline-md text-on-surface mb-2">Confirm payment</p>
+      <p class="font-sans text-[13px] text-on-surface-variant mb-4">{% if order.payment_method == "upi" %}Check the UTR {% if order.upi_reference %}<strong>{{ order.upi_reference }}</strong> {% endif %}in your bank/UPI app for {{ order.total|inr }}, then confirm.{% else %}Razorpay confirms online payments automatically. Only mark paid manually if you've verified the money arrived.{% endif %}</p>
+      <form method="post" action="{% url 'dashboard:order_action' order.number %}" data-confirm="Mark order {{ order.number }} as paid? The customer will be emailed.">
+        {% csrf_token %}<input type="hidden" name="action" value="mark_paid">
+        <label class="sm-label" for="ref">UTR / reference (optional)</label>
+        <input id="ref" name="reference" value="{{ order.upi_reference }}" class="sm-input mb-4">
+        <button class="btn-primary w-full" type="submit">Mark as paid</button>
+      </form>
+    </div>
+    {% endif %}
+    {% if order.status == "paid" %}
+    <div class="border border-outline-variant p-5">
+      <p class="font-display text-headline-md text-on-surface mb-4">Ship this order</p>
+      <form method="post" action="{% url 'dashboard:order_action' order.number %}">
+        {% csrf_token %}<input type="hidden" name="action" value="ship">
+        <label class="sm-label" for="courier">Courier</label><input id="courier" name="courier" class="sm-input mb-4" placeholder="e.g. Delhivery">
+        <label class="sm-label" for="trk">Tracking number</label><input id="trk" name="tracking_number" class="sm-input mb-4">
+        <button class="btn-primary w-full" type="submit">Mark as shipped</button>
+      </form>
+    </div>
+    {% endif %}
+    {% if order.status == "shipped" %}
+    <div class="border border-outline-variant p-5">
+      <form method="post" action="{% url 'dashboard:order_action' order.number %}">{% csrf_token %}<input type="hidden" name="action" value="deliver"><button class="btn-primary w-full" type="submit">Mark as delivered</button></form>
+    </div>
+    {% endif %}
+    {% if order.status == "pending" or order.status == "paid" %}
+    <div class="border border-outline-variant p-5">
+      <p class="font-display text-headline-md text-on-surface mb-2">Cancel order</p>
+      <p class="font-sans text-[13px] text-on-surface-variant mb-4">Stock is returned to the shop.{% if order.status == "paid" %} <strong>You'll need to refund the customer yourself.</strong>{% endif %}</p>
+      <form method="post" action="{% url 'dashboard:order_action' order.number %}" data-confirm="Cancel order {{ order.number }}? This can't be undone.">
+        {% csrf_token %}<input type="hidden" name="action" value="cancel">
+        <input name="reason" class="sm-input mb-4" placeholder="Reason (optional)">
+        <button class="btn-secondary w-full" type="submit">Cancel order</button>
+      </form>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

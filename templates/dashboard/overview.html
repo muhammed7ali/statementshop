@@ -1,0 +1,52 @@
+{% extends "dashboard/base.html" %}
+{% load shop_tags %}
+{% block dash_content %}
+<div class="flex justify-between items-start mb-10 flex-wrap gap-4">
+  <div>
+    <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">Overview</h1>
+    <p class="font-sans text-body-md text-on-surface-variant mt-1">How the shop is doing right now.</p>
+  </div>
+  <a href="{% url 'dashboard:product_new' %}" class="btn-primary"><span class="material-symbols-outlined text-[18px]">add</span> Add product</a>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+  <div class="bg-surface-container-lowest ambient-shadow p-5"><p class="text-label-caps tracking-[0.12em] uppercase text-on-surface-variant mb-3">Sales, last 30 days</p><p class="font-display text-headline-md text-on-surface">{{ revenue_30|inr }}</p></div>
+  <div class="bg-surface-container-lowest ambient-shadow p-5"><p class="text-label-caps tracking-[0.12em] uppercase text-on-surface-variant mb-3">All-time sales</p><p class="font-display text-headline-md text-on-surface">{{ revenue_total|inr }}</p></div>
+  <a href="{% url 'dashboard:orders' %}?status=paid" class="bg-surface-container-lowest ambient-shadow p-5 block hover:ring-1 hover:ring-secondary"><p class="text-label-caps tracking-[0.12em] uppercase text-on-surface-variant mb-3">To ship</p><p class="font-display text-headline-md text-on-surface">{{ to_ship }}</p></a>
+  <a href="{% url 'dashboard:orders' %}?status=pending" class="bg-surface-container-lowest ambient-shadow p-5 block hover:ring-1 hover:ring-secondary"><p class="text-label-caps tracking-[0.12em] uppercase text-on-surface-variant mb-3">Awaiting payment</p><p class="font-display text-headline-md text-on-surface">{{ pending }}</p></a>
+</div>
+
+{% if attention %}
+<a href="{% url 'dashboard:orders' %}?status=attention" class="block bg-error-container text-on-error-container px-5 py-4 font-sans text-[14px] mb-10">
+  <strong>{{ attention }} order{{ attention|pluralize }} need{{ attention|pluralize:"s," }} your attention</strong> — tap to review.
+</a>
+{% endif %}
+
+<div class="grid lg:grid-cols-2 gap-10 mb-10">
+  <div>
+    <h2 class="font-display text-headline-md text-on-surface mb-4">Sales, last 7 days</h2>
+    <div class="bg-surface-container-lowest ambient-shadow p-5">
+      <div class="flex items-end gap-3 h-36">
+        {% for bar in bars %}
+        <div class="flex-1 flex flex-col items-center justify-end h-full" title="{{ bar.day|date:'j M' }}: {{ bar.total|inr }}">
+          <div class="w-full bg-secondary/80" style="height: {{ bar.pct }}%"></div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="flex gap-3 mt-2">{% for bar in bars %}<span class="flex-1 text-center text-[10px] text-on-surface-variant">{{ bar.day|date:"D" }}</span>{% endfor %}</div>
+    </div>
+  </div>
+  <div>
+    <h2 class="font-display text-headline-md text-on-surface mb-4">Low stock <span class="font-sans text-[12px] text-on-surface-variant">({{ threshold }} or fewer)</span></h2>
+    {% for v in low_stock %}
+    <a href="{% url 'dashboard:product_edit' v.product.pk %}" class="flex justify-between border-b border-outline-variant py-3 font-sans text-[14px] hover:bg-surface-container-low px-1">
+      <span>{{ v.product.name }} <span class="text-on-surface-variant">— {{ v.label }}</span></span>
+      <span class="{% if v.stock == 0 %}text-error{% else %}text-on-surface-variant{% endif %}">{% if v.stock == 0 %}Out{% else %}{{ v.stock }} left{% endif %}</span>
+    </a>
+    {% empty %}<p class="font-sans text-[14px] text-on-surface-variant">Everything is well stocked.</p>{% endfor %}
+  </div>
+</div>
+
+<h2 class="font-display text-headline-md text-on-surface mb-4">Recent orders</h2>
+{% include "dashboard/_order_table.html" with orders=recent %}
+{% endblock %}

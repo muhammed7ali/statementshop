@@ -1,0 +1,28 @@
+<p class="text-label-caps tracking-[0.15em] uppercase text-on-surface mb-3">Category</p>
+<div class="flex flex-col gap-1 mb-8 font-sans text-[14px]">
+  <a href="{% url 'catalog:list' %}{% if sort_param %}?sort={{ sort_param }}{% endif %}" class="py-1 {% if not category %}text-primary font-semibold{% else %}text-on-surface-variant{% endif %}">All</a>
+  {% for c in all_categories %}
+  <a href="{% url 'catalog:category' c.slug %}{% if sort_param %}?sort={{ sort_param }}{% endif %}" class="py-1 {% if category and category.pk == c.pk %}text-primary font-semibold{% else %}text-on-surface-variant{% endif %}">{{ c.name }}</a>
+  {% endfor %}
+</div>
+
+{% if sizes %}
+<p class="text-label-caps tracking-[0.15em] uppercase text-on-surface mb-3">Size</p>
+<div class="flex flex-wrap gap-2 mb-8">
+  {% for s in sizes %}
+  <a class="chip {% if size_param == s %}is-active{% endif %}" href="?size={% if size_param == s %}{% else %}{{ s|urlencode }}{% endif %}{% if sort_param %}&sort={{ sort_param }}{% endif %}">{{ s }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<p class="text-label-caps tracking-[0.15em] uppercase text-on-surface mb-3">Sort</p>
+<form method="get" class="mb-2">
+  {% if size_param %}<input type="hidden" name="size" value="{{ size_param }}">{% endif %}
+  <select name="sort" class="sm-input" onchange="this.form.submit()" aria-label="Sort products">
+    <option value="" {% if not sort_param %}selected{% endif %}>Featured</option>
+    <option value="new" {% if sort_param == 'new' %}selected{% endif %}>Newest</option>
+    <option value="price_asc" {% if sort_param == 'price_asc' %}selected{% endif %}>Price: low to high</option>
+    <option value="price_desc" {% if sort_param == 'price_desc' %}selected{% endif %}>Price: high to low</option>
+  </select>
+  <noscript><button class="btn-secondary mt-2 py-2" type="submit">Apply</button></noscript>
+</form>

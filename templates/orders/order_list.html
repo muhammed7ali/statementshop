@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}My orders — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="max-w-4xl mx-auto px-margin-mobile pt-32 pb-24">
+  <div class="flex justify-between items-start flex-wrap gap-4 mb-10">
+    <div>
+      <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-on-surface-variant mb-2">Account</p>
+      <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">{{ user.display_name }}</h1>
+      <p class="font-sans text-[13px] text-on-surface-variant mt-1">{{ user.email }}</p>
+    </div>
+    <div class="flex gap-3">
+      <a href="{% url 'accounts:profile' %}" class="btn-secondary py-3">My details</a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn-secondary py-3" type="submit">Sign out</button></form>
+    </div>
+  </div>
+  <h2 class="font-display text-headline-md text-on-surface mb-6">Order history</h2>
+  {% for order in orders %}
+  <a href="{% url 'orders:detail' order.number %}" class="block border border-outline-variant p-5 mb-3 hover:border-primary transition-colors">
+    <div class="flex justify-between items-center mb-2">
+      <span class="font-sans text-[14px] font-semibold text-on-surface">{{ order.number }}</span>
+      <span class="px-2 py-1 text-[10px] uppercase tracking-widest {% status_classes order.status %}">{{ order.get_status_display }}</span>
+    </div>
+    <div class="flex justify-between font-sans text-[13px] text-on-surface-variant">
+      <span>{{ order.created_at|date:"j M Y" }} · {{ order.items.all|length }} item{{ order.items.all|length|pluralize }}</span>
+      <span class="text-on-surface">{{ order.total|inr }}</span>
+    </div>
+  </a>
+  {% empty %}
+  <div class="text-center py-16 border border-outline-variant">
+    <p class="font-sans text-body-md text-on-surface-variant mb-4">You haven't placed any orders yet.</p>
+    <a href="{% url 'catalog:list' %}" class="btn-secondary">Start shopping</a>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

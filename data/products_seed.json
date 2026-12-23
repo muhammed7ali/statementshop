@@ -1,0 +1,1092 @@
+[
+ {
+  "slug": "tailored-charcoal-wool-coat",
+  "name": "Tailored Charcoal Wool Coat",
+  "category": "Outerwear",
+  "subcategory": "Coats",
+  "price": 1250,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52"
+  ],
+  "sold_out_sizes": [
+   "52"
+  ],
+  "colors": [
+   {
+    "name": "Charcoal",
+    "hex": "#3a3a3a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-coat-1/800/1000",
+   "https://picsum.photos/seed/statemnd-coat-1b/800/1000",
+   "https://picsum.photos/seed/statemnd-coat-1c/800/1000"
+  ],
+  "description": "An architectural approach to outerwear. Crafted from heavyweight Melton wool, this coat features razor-sharp shoulders, a structured silhouette, and an unlined interior to drape flawlessly over tailored garments.",
+  "details": [
+   "100% Melton wool",
+   "Fully structured shoulder",
+   "Unlined interior",
+   "Made in Italy"
+  ],
+  "stock": 14,
+  "sku": "SM-OUT-001",
+  "featured": true
+ },
+ {
+  "slug": "structural-blazer",
+  "name": "The Structural Blazer",
+  "category": "Outerwear",
+  "subcategory": "Blazers",
+  "price": 450,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "Moss",
+    "hex": "#4a5d4e"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-blazer-2/800/1000",
+   "https://picsum.photos/seed/statemnd-blazer-2b/800/1000"
+  ],
+  "description": "A single-breasted blazer built on architectural lines. Canvassed construction holds its shape through a full day of wear.",
+  "details": [
+   "Half-canvas construction",
+   "Notch lapel",
+   "Dry clean only"
+  ],
+  "stock": 22,
+  "sku": "SM-OUT-002",
+  "featured": true
+ },
+ {
+  "slug": "raw-edge-overcoat",
+  "name": "Raw-Edge Overcoat",
+  "category": "Outerwear",
+  "subcategory": "Coats",
+  "price": 1380,
+  "sizes": [
+   "46",
+   "48",
+   "50"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Stone",
+    "hex": "#8c8782"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-overcoat-3/800/1000",
+   "https://picsum.photos/seed/statemnd-overcoat-3b/800/1000"
+  ],
+  "description": "Deconstructed hems and a boxy drop-shoulder cut give this overcoat its deliberately unfinished character.",
+  "details": [
+   "Raw, unfinished hem",
+   "Wool-cashmere blend",
+   "Drop shoulder"
+  ],
+  "stock": 8,
+  "sku": "SM-OUT-003",
+  "featured": false
+ },
+ {
+  "slug": "quilted-field-jacket",
+  "name": "Quilted Field Jacket",
+  "category": "Outerwear",
+  "subcategory": "Jackets",
+  "price": 620,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Olive",
+    "hex": "#4a5240"
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-field-4/800/1000",
+   "https://picsum.photos/seed/statemnd-field-4b/800/1000"
+  ],
+  "description": "A technical field jacket reworked in a matte quilted shell. Four patch pockets, storm flap, and a concealed hood.",
+  "details": [
+   "Water-resistant shell",
+   "Concealed hood",
+   "Four patch pockets"
+  ],
+  "stock": 17,
+  "sku": "SM-OUT-004",
+  "featured": false
+ },
+ {
+  "slug": "leather-trench",
+  "name": "Leather Trench Coat",
+  "category": "Outerwear",
+  "subcategory": "Coats",
+  "price": 2100,
+  "sizes": [
+   "46",
+   "48",
+   "50"
+  ],
+  "sold_out_sizes": [
+   "46"
+  ],
+  "colors": [
+   {
+    "name": "Espresso",
+    "hex": "#3b2e26"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-trench-5/800/1000",
+   "https://picsum.photos/seed/statemnd-trench-5b/800/1000"
+  ],
+  "description": "Full-grain leather trench with a belted waist and storm shoulder yoke. A statement piece built to age with wear.",
+  "details": [
+   "Full-grain leather",
+   "Belted waist",
+   "Storm yoke"
+  ],
+  "stock": 5,
+  "sku": "SM-OUT-005",
+  "featured": false
+ },
+ {
+  "slug": "oversized-poplin-shirt",
+  "name": "Oversized Poplin Shirt",
+  "category": "Shirts",
+  "subcategory": "Casual",
+  "price": 185,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "White",
+    "hex": "#f5f3f0"
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-poplin-6/800/1000",
+   "https://picsum.photos/seed/statemnd-poplin-6b/800/1000"
+  ],
+  "description": "An oversized cut in crisp cotton poplin. Dropped shoulders and a boxy body for a relaxed, architectural silhouette.",
+  "details": [
+   "100% cotton poplin",
+   "Dropped shoulder",
+   "Boxy fit"
+  ],
+  "stock": 30,
+  "sku": "SM-SHI-001",
+  "featured": true
+ },
+ {
+  "slug": "structured-dress-shirt",
+  "name": "Structured Dress Shirt",
+  "category": "Shirts",
+  "subcategory": "Formal",
+  "price": 220,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "White",
+    "hex": "#f5f3f0"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-dress-7/800/1000",
+   "https://picsum.photos/seed/statemnd-dress-7b/800/1000"
+  ],
+  "description": "A precise, fitted dress shirt in two-ply cotton with a fused spread collar for a clean, architectural line.",
+  "details": [
+   "Two-ply cotton",
+   "Fused spread collar",
+   "Slim fit"
+  ],
+  "stock": 25,
+  "sku": "SM-SHI-002",
+  "featured": false
+ },
+ {
+  "slug": "linen-utility-shirt",
+  "name": "Linen Utility Shirt",
+  "category": "Shirts",
+  "subcategory": "Casual",
+  "price": 165,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Sand",
+    "hex": "#c9bfa8"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-linen-8/800/1000",
+   "https://picsum.photos/seed/statemnd-linen-8b/800/1000"
+  ],
+  "description": "Washed linen with a utility chest pocket and a relaxed collar. Breathable, textural, unstructured.",
+  "details": [
+   "100% washed linen",
+   "Chest pocket",
+   "Relaxed collar"
+  ],
+  "stock": 19,
+  "sku": "SM-SHI-003",
+  "featured": false
+ },
+ {
+  "slug": "band-collar-shirt",
+  "name": "Band Collar Shirt",
+  "category": "Shirts",
+  "subcategory": "Casual",
+  "price": 195,
+  "sizes": [
+   "S",
+   "M",
+   "L"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Charcoal",
+    "hex": "#3a3a3a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-band-9/800/1000",
+   "https://picsum.photos/seed/statemnd-band-9b/800/1000"
+  ],
+  "description": "A minimalist band collar shirt with a clean placket and matte horn buttons.",
+  "details": [
+   "Cotton-silk blend",
+   "Matte horn buttons",
+   "Band collar"
+  ],
+  "stock": 12,
+  "sku": "SM-SHI-004",
+  "featured": false
+ },
+ {
+  "slug": "pleated-wool-trousers",
+  "name": "Pleated Wool Trousers",
+  "category": "Pants",
+  "subcategory": "Formal",
+  "price": 280,
+  "sizes": [
+   "30",
+   "32",
+   "34",
+   "36"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Grey",
+    "hex": "#6b6b6b"
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-trouser-10/800/1000",
+   "https://picsum.photos/seed/statemnd-trouser-10b/800/1000"
+  ],
+  "description": "Double-pleated trousers in a fluid wool blend with a high rise and a tapered leg for a fluid, architectural drape.",
+  "details": [
+   "Wool blend",
+   "Double pleat",
+   "Tapered leg"
+  ],
+  "stock": 21,
+  "sku": "SM-PAN-001",
+  "featured": true
+ },
+ {
+  "slug": "straight-leg-denim",
+  "name": "Straight-Leg Selvedge Denim",
+  "category": "Pants",
+  "subcategory": "Denim",
+  "price": 245,
+  "sizes": [
+   "30",
+   "32",
+   "34",
+   "36"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Indigo",
+    "hex": "#2b3550"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-denim-11/800/1000",
+   "https://picsum.photos/seed/statemnd-denim-11b/800/1000"
+  ],
+  "description": "Japanese selvedge denim cut in a clean straight leg. Minimal hardware, raw hem finish.",
+  "details": [
+   "Japanese selvedge denim",
+   "Raw hem",
+   "Straight leg"
+  ],
+  "stock": 27,
+  "sku": "SM-PAN-002",
+  "featured": false
+ },
+ {
+  "slug": "technical-cargo-pant",
+  "name": "Technical Cargo Pant",
+  "category": "Pants",
+  "subcategory": "Casual",
+  "price": 265,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "Olive",
+    "hex": "#4a5240"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-cargo-12/800/1000",
+   "https://picsum.photos/seed/statemnd-cargo-12b/800/1000"
+  ],
+  "description": "A refined take on the cargo silhouette, in a matte technical twill with articulated knees and sealed pockets.",
+  "details": [
+   "Technical twill",
+   "Articulated knee",
+   "Sealed cargo pockets"
+  ],
+  "stock": 16,
+  "sku": "SM-PAN-003",
+  "featured": false
+ },
+ {
+  "slug": "wide-leg-tailored-trouser",
+  "name": "Wide-Leg Tailored Trouser",
+  "category": "Pants",
+  "subcategory": "Formal",
+  "price": 310,
+  "sizes": [
+   "30",
+   "32",
+   "34",
+   "36"
+  ],
+  "sold_out_sizes": [
+   "30"
+  ],
+  "colors": [
+   {
+    "name": "Stone",
+    "hex": "#8c8782"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-wide-13/800/1000",
+   "https://picsum.photos/seed/statemnd-wide-13b/800/1000"
+  ],
+  "description": "A sweeping wide-leg trouser with a fluid drape, finished with a clean waistband and no visible pockets.",
+  "details": [
+   "Wool-blend twill",
+   "Fluid drape",
+   "Clean front"
+  ],
+  "stock": 9,
+  "sku": "SM-PAN-004",
+  "featured": false
+ },
+ {
+  "slug": "merino-crewneck",
+  "name": "Merino Wool Crewneck",
+  "category": "Knitwear",
+  "subcategory": "Sweaters",
+  "price": 245,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Charcoal",
+    "hex": "#3a3a3a"
+   },
+   {
+    "name": "Stone",
+    "hex": "#8c8782"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-crew-14/800/1000",
+   "https://picsum.photos/seed/statemnd-crew-14b/800/1000"
+  ],
+  "description": "Fine-gauge merino wool, knitted for a close, architectural fit. A quiet, essential layer.",
+  "details": [
+   "100% merino wool",
+   "Fine gauge",
+   "Ribbed hem and cuff"
+  ],
+  "stock": 24,
+  "sku": "SM-KNI-001",
+  "featured": true
+ },
+ {
+  "slug": "cable-knit-turtleneck",
+  "name": "Cable Knit Turtleneck",
+  "category": "Knitwear",
+  "subcategory": "Sweaters",
+  "price": 290,
+  "sizes": [
+   "S",
+   "M",
+   "L"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Ecru",
+    "hex": "#e8e1d3"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-cable-15/800/1000",
+   "https://picsum.photos/seed/statemnd-cable-15b/800/1000"
+  ],
+  "description": "A dense cable knit in undyed wool, cut with a high, structured turtleneck.",
+  "details": [
+   "Undyed wool",
+   "Cable knit",
+   "Structured turtleneck"
+  ],
+  "stock": 11,
+  "sku": "SM-KNI-002",
+  "featured": false
+ },
+ {
+  "slug": "cashmere-cardigan",
+  "name": "Cashmere Cardigan",
+  "category": "Knitwear",
+  "subcategory": "Cardigans",
+  "price": 480,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-cardi-16/800/1000",
+   "https://picsum.photos/seed/statemnd-cardi-16b/800/1000"
+  ],
+  "description": "Pure cashmere, knitted flat and finished with horn buttons and a clean rib trim.",
+  "details": [
+   "100% cashmere",
+   "Horn buttons",
+   "Rib trim"
+  ],
+  "stock": 7,
+  "sku": "SM-KNI-003",
+  "featured": false
+ },
+ {
+  "slug": "structural-boot",
+  "name": "Structural Boot",
+  "category": "Shoes",
+  "subcategory": "Boots",
+  "price": 895,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Olive",
+    "hex": "#4a5240"
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-boot-17/800/1000",
+   "https://picsum.photos/seed/statemnd-boot-17b/800/1000"
+  ],
+  "description": "A hand-lasted boot with a sculpted toe and a stacked leather sole. Built on an architectural last.",
+  "details": [
+   "Full-grain leather",
+   "Hand-lasted",
+   "Stacked leather sole"
+  ],
+  "stock": 13,
+  "sku": "SM-SHO-001",
+  "featured": true
+ },
+ {
+  "slug": "minimal-derby",
+  "name": "Minimal Leather Derby",
+  "category": "Shoes",
+  "subcategory": "Formal",
+  "price": 650,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Espresso",
+    "hex": "#3b2e26"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-derby-18/800/1000",
+   "https://picsum.photos/seed/statemnd-derby-18b/800/1000"
+  ],
+  "description": "A clean derby silhouette in polished calfskin with a Blake-stitched sole for a low, elegant profile.",
+  "details": [
+   "Calfskin leather",
+   "Blake-stitched sole",
+   "Low profile"
+  ],
+  "stock": 15,
+  "sku": "SM-SHO-002",
+  "featured": false
+ },
+ {
+  "slug": "sculpted-leather-sneaker",
+  "name": "Sculpted Leather Sneaker",
+  "category": "Shoes",
+  "subcategory": "Casual",
+  "price": 420,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "White",
+    "hex": "#f5f3f0"
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-sneaker-19/800/1000",
+   "https://picsum.photos/seed/statemnd-sneaker-19b/800/1000"
+  ],
+  "description": "A low-top sneaker with a sculpted midsole and seamless leather upper. Minimal branding, maximal line.",
+  "details": [
+   "Full-grain leather upper",
+   "Sculpted midsole",
+   "Seamless construction"
+  ],
+  "stock": 28,
+  "sku": "SM-SHO-003",
+  "featured": false
+ },
+ {
+  "slug": "chelsea-boot",
+  "name": "Suede Chelsea Boot",
+  "category": "Shoes",
+  "subcategory": "Boots",
+  "price": 720,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "sold_out_sizes": [
+   "40"
+  ],
+  "colors": [
+   {
+    "name": "Grey",
+    "hex": "#6b6b6b"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-chelsea-20/800/1000",
+   "https://picsum.photos/seed/statemnd-chelsea-20b/800/1000"
+  ],
+  "description": "Brushed suede Chelsea boot with an elasticated gusset and a stacked block heel.",
+  "details": [
+   "Brushed suede",
+   "Elasticated gusset",
+   "Stacked block heel"
+  ],
+  "stock": 10,
+  "sku": "SM-SHO-004",
+  "featured": false
+ },
+ {
+  "slug": "architectural-tote",
+  "name": "Architectural Tote",
+  "category": "Accessories",
+  "subcategory": "Bags",
+  "price": 650,
+  "sizes": [
+   "One Size"
+  ],
+  "sold_out_sizes": [
+   "One Size"
+  ],
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-tote-21/800/1000",
+   "https://picsum.photos/seed/statemnd-tote-21b/800/1000"
+  ],
+  "description": "A structured tote in vegetable-tanned leather with a squared silhouette and a single interior pocket.",
+  "details": [
+   "Vegetable-tanned leather",
+   "Structured base",
+   "Interior pocket"
+  ],
+  "stock": 0,
+  "sku": "SM-ACC-001",
+  "featured": false
+ },
+ {
+  "slug": "minimal-card-holder",
+  "name": "Minimal Card Holder",
+  "category": "Accessories",
+  "subcategory": "Small Goods",
+  "price": 145,
+  "sizes": [
+   "One Size"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "Espresso",
+    "hex": "#3b2e26"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-card-22/800/1000",
+   "https://picsum.photos/seed/statemnd-card-22b/800/1000"
+  ],
+  "description": "A slim card holder in a single fold of vegetable-tanned leather. Four card slots, no stitching on the face.",
+  "details": [
+   "Vegetable-tanned leather",
+   "Four card slots",
+   "Single fold construction"
+  ],
+  "stock": 40,
+  "sku": "SM-ACC-002",
+  "featured": false
+ },
+ {
+  "slug": "wool-scarf",
+  "name": "Oversized Wool Scarf",
+  "category": "Accessories",
+  "subcategory": "Small Goods",
+  "price": 195,
+  "sizes": [
+   "One Size"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Charcoal",
+    "hex": "#3a3a3a"
+   },
+   {
+    "name": "Stone",
+    "hex": "#8c8782"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-scarf-23/800/1000",
+   "https://picsum.photos/seed/statemnd-scarf-23b/800/1000"
+  ],
+  "description": "An oversized scarf in brushed wool, finished with a raw fringe edge.",
+  "details": [
+   "Brushed wool",
+   "Raw fringe edge",
+   "Oversized"
+  ],
+  "stock": 33,
+  "sku": "SM-ACC-003",
+  "featured": false
+ },
+ {
+  "slug": "leather-belt",
+  "name": "Structured Leather Belt",
+  "category": "Accessories",
+  "subcategory": "Small Goods",
+  "price": 165,
+  "sizes": [
+   "S",
+   "M",
+   "L"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-belt-24/800/1000",
+   "https://picsum.photos/seed/statemnd-belt-24b/800/1000"
+  ],
+  "description": "A full-grain leather belt with a matte, unbranded buckle in brushed steel.",
+  "details": [
+   "Full-grain leather",
+   "Brushed steel buckle",
+   "32mm width"
+  ],
+  "stock": 20,
+  "sku": "SM-ACC-004",
+  "featured": false
+ },
+ {
+  "slug": "canvas-weekender",
+  "name": "Canvas Weekender Bag",
+  "category": "Accessories",
+  "subcategory": "Bags",
+  "price": 480,
+  "sizes": [
+   "One Size"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Olive",
+    "hex": "#4a5240"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-weekender-25/800/1000",
+   "https://picsum.photos/seed/statemnd-weekender-25b/800/1000"
+  ],
+  "description": "Waxed canvas weekender with leather trim and a detachable shoulder strap.",
+  "details": [
+   "Waxed canvas",
+   "Leather trim",
+   "Detachable strap"
+  ],
+  "stock": 14,
+  "sku": "SM-ACC-005",
+  "featured": false
+ },
+ {
+  "slug": "sterling-signet-ring",
+  "name": "Sterling Signet Ring",
+  "category": "Jewelry",
+  "subcategory": "Rings",
+  "price": 320,
+  "sizes": [
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Silver",
+    "hex": "#c7c7c7"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-ring-26/800/1000",
+   "https://picsum.photos/seed/statemnd-ring-26b/800/1000"
+  ],
+  "description": "A hand-cast sterling silver signet ring with a brushed, unengraved face.",
+  "details": [
+   "Sterling silver",
+   "Hand-cast",
+   "Brushed finish"
+  ],
+  "stock": 18,
+  "sku": "SM-JEW-001",
+  "featured": false
+ },
+ {
+  "slug": "chain-link-bracelet",
+  "name": "Chain Link Bracelet",
+  "category": "Jewelry",
+  "subcategory": "Bracelets",
+  "price": 280,
+  "sizes": [
+   "One Size"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Silver",
+    "hex": "#c7c7c7"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-bracelet-27/800/1000",
+   "https://picsum.photos/seed/statemnd-bracelet-27b/800/1000"
+  ],
+  "description": "A heavy curb-link bracelet in solid sterling silver with a T-bar clasp.",
+  "details": [
+   "Sterling silver",
+   "Curb-link chain",
+   "T-bar clasp"
+  ],
+  "stock": 12,
+  "sku": "SM-JEW-002",
+  "featured": false
+ },
+ {
+  "slug": "minimal-cufflinks",
+  "name": "Minimal Bar Cufflinks",
+  "category": "Jewelry",
+  "subcategory": "Cufflinks",
+  "price": 190,
+  "sizes": [
+   "One Size"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Silver",
+    "hex": "#c7c7c7"
+   },
+   {
+    "name": "Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-cufflink-28/800/1000",
+   "https://picsum.photos/seed/statemnd-cufflink-28b/800/1000"
+  ],
+  "description": "A clean bar cufflink in brushed sterling silver, unadorned and architectural.",
+  "details": [
+   "Sterling silver",
+   "Brushed finish",
+   "Bar closure"
+  ],
+  "stock": 22,
+  "sku": "SM-JEW-003",
+  "featured": false
+ },
+ {
+  "slug": "architect-field-watch",
+  "name": "The Architect Field Watch",
+  "category": "Watches",
+  "subcategory": "Watches",
+  "price": 1450,
+  "sizes": [
+   "One Size"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Charcoal / Black",
+    "hex": "#1a1a1a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-watch-29/800/1000",
+   "https://picsum.photos/seed/statemnd-watch-29b/800/1000"
+  ],
+  "description": "A 39mm field watch with a sandblasted case, sapphire crystal, and a Swiss automatic movement.",
+  "details": [
+   "39mm sandblasted case",
+   "Sapphire crystal",
+   "Swiss automatic movement"
+  ],
+  "stock": 6,
+  "sku": "SM-WAT-001",
+  "featured": true
+ },
+ {
+  "slug": "minimal-dress-watch",
+  "name": "Minimal Dress Watch",
+  "category": "Watches",
+  "subcategory": "Watches",
+  "price": 980,
+  "sizes": [
+   "One Size"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Silver / White",
+    "hex": "#c7c7c7"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-watch-30/800/1000",
+   "https://picsum.photos/seed/statemnd-watch-30b/800/1000"
+  ],
+  "description": "A slim 36mm dress watch with an unmarked dial and a hand-stitched leather strap.",
+  "details": [
+   "36mm polished case",
+   "Unmarked dial",
+   "Leather strap"
+  ],
+  "stock": 9,
+  "sku": "SM-WAT-002",
+  "featured": false
+ },
+ {
+  "slug": "flannel-overshirt",
+  "name": "Brushed Flannel Overshirt",
+  "category": "Shirts",
+  "subcategory": "Casual",
+  "price": 210,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Grey",
+    "hex": "#6b6b6b"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-flannel-31/800/1000",
+   "https://picsum.photos/seed/statemnd-flannel-31b/800/1000"
+  ],
+  "description": "A heavyweight brushed flannel, cut long to be worn as a light overshirt or layered jacket.",
+  "details": [
+   "Brushed flannel",
+   "Overshirt length",
+   "Chest pockets"
+  ],
+  "stock": 18,
+  "sku": "SM-SHI-005",
+  "featured": false
+ },
+ {
+  "slug": "wool-blend-jogger",
+  "name": "Wool-Blend Tailored Jogger",
+  "category": "Pants",
+  "subcategory": "Casual",
+  "price": 235,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "sold_out_sizes": "{}",
+  "colors": [
+   {
+    "name": "Charcoal",
+    "hex": "#3a3a3a"
+   }
+  ],
+  "images": [
+   "https://picsum.photos/seed/statemnd-jogger-32/800/1000",
+   "https://picsum.photos/seed/statemnd-jogger-32b/800/1000"
+  ],
+  "description": "A tailored jogger in fluid wool-blend fabric — the ease of a jogger with the drape of trousers.",
+  "details": [
+   "Wool-blend fabric",
+   "Tapered ankle",
+   "Elasticated waist"
+  ],
+  "stock": 23,
+  "sku": "SM-PAN-005",
+  "featured": false
+ }
+]

@@ -1,0 +1,41 @@
+<footer class="bg-primary text-inverse-on-surface mt-auto">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-16 pb-8">
+    <span class="font-display text-headline-lg-mobile md:text-headline-lg text-white">{{ SHOP_NAME }}</span>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12 font-sans text-body-md text-white/80">
+      <div class="space-y-3">
+        <p class="text-label-caps tracking-[0.15em] uppercase text-white/50 mb-2">Shop</p>
+        <a class="block hover:text-white transition-colors" href="{% url 'catalog:list' %}?sort=new">New Arrivals</a>
+        {% for c in nav_categories %}<a class="block hover:text-white transition-colors" href="{% url 'catalog:category' c.slug %}">{{ c.name }}</a>{% endfor %}
+        {% for c in nav_collabs %}<a class="block hover:text-white transition-colors" href="{% url 'collabs:detail' c.slug %}">{{ c.name }} × {{ SHOP_NAME }}</a>{% endfor %}
+        <a class="block hover:text-white transition-colors" href="{% url 'catalog:list' %}">All Products</a>
+      </div>
+      <div class="space-y-3">
+        <p class="text-label-caps tracking-[0.15em] uppercase text-white/50 mb-2">Help</p>
+        <a class="block hover:text-white transition-colors" href="{% url 'core:contact' %}">Contact Us</a>
+        <a class="block hover:text-white transition-colors" href="{% url 'core:shipping' %}">Shipping &amp; Returns</a>
+        {% if SHOP_PHONE %}<span class="block text-white/60 text-[14px]">{{ SHOP_PHONE }}</span>{% endif %}
+        {% if SHOP_EMAIL %}<span class="block text-white/60 text-[14px] break-all">{{ SHOP_EMAIL }}</span>{% endif %}
+      </div>
+      <div class="space-y-3">
+        <p class="text-label-caps tracking-[0.15em] uppercase text-white/50 mb-2">Account</p>
+        {% if user.is_authenticated %}
+          <a class="block hover:text-white transition-colors" href="{% url 'orders:list' %}">My Orders</a>
+          <a class="block hover:text-white transition-colors" href="{% url 'accounts:profile' %}">My Details</a>
+          {% if user.is_staff %}<a class="block hover:text-white transition-colors" href="{% url 'dashboard:overview' %}">Owner Dashboard</a>{% endif %}
+        {% else %}
+          <a class="block hover:text-white transition-colors" href="{% url 'accounts:login' %}">Sign In</a>
+          <a class="block hover:text-white transition-colors" href="{% url 'accounts:register' %}">Create Account</a>
+        {% endif %}
+      </div>
+      <div class="space-y-3">
+        <p class="text-label-caps tracking-[0.15em] uppercase text-white/50 mb-2">Legal</p>
+        <a class="block hover:text-white transition-colors" href="{% url 'core:privacy' %}">Privacy Policy</a>
+        <a class="block hover:text-white transition-colors" href="{% url 'core:terms' %}">Terms of Service</a>
+      </div>
+    </div>
+    <div class="border-t border-white/15 mt-12 pt-6 flex flex-col md:flex-row justify-between gap-2 text-[11px] text-white/40 font-sans tracking-wide">
+      <span>© {% now "Y" %} {{ SHOP_NAME }}. All rights reserved.</span>
+      <span>All prices in INR, inclusive of taxes.</span>
+    </div>
+  </div>
+</footer>

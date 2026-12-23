@@ -1,0 +1,21 @@
+{% load shop_tags %}
+<div class="overflow-x-auto border border-outline-variant">
+  <table class="w-full font-sans text-[13px]">
+    <thead><tr class="border-b border-outline-variant text-left text-label-caps tracking-[0.1em] uppercase text-on-surface-variant">
+      <th class="py-3 px-4">Order</th><th class="py-3 px-4">Customer</th><th class="py-3 px-4">Date</th><th class="py-3 px-4">Total</th><th class="py-3 px-4">Status</th>
+    </tr></thead>
+    <tbody>
+    {% for o in orders %}
+      <tr class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low">
+        <td class="py-3 px-4"><a class="font-semibold text-on-surface underline" href="{% url 'dashboard:order_detail' o.number %}">{{ o.number }}</a>{% if o.needs_attention %} <span class="text-error" title="Needs attention">●</span>{% endif %}</td>
+        <td class="py-3 px-4 text-on-surface-variant">{{ o.full_name }}</td>
+        <td class="py-3 px-4 text-on-surface-variant whitespace-nowrap">{{ o.created_at|date:"j M, g:i a" }}</td>
+        <td class="py-3 px-4">{{ o.total|inr }}</td>
+        <td class="py-3 px-4"><span class="px-2 py-1 text-[10px] uppercase tracking-wide {% status_classes o.status %}">{{ o.get_status_display }}</span></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="py-10 text-center text-on-surface-variant">No orders yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>

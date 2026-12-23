@@ -1,0 +1,16 @@
+{% extends "dashboard/base.html" %}
+{% block dash_content %}
+<h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Orders</h1>
+<div class="flex flex-wrap gap-2 mb-6 font-sans text-[12px]">
+  <a class="chip {% if not status %}is-active{% endif %}" href="?">All</a>
+  {% for value, label in statuses %}<a class="chip {% if status == value %}is-active{% endif %}" href="?status={{ value }}">{{ label }}</a>{% endfor %}
+  <a class="chip {% if status == 'attention' %}is-active{% endif %}" href="?status=attention">Needs attention</a>
+</div>
+<form method="get" class="mb-6 max-w-md flex gap-3 items-end">
+  {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+  <div class="flex-1"><label class="sm-label" for="q">Search</label><input id="q" name="q" value="{{ q }}" class="sm-input" placeholder="Order no., name, email, phone or UTR"></div>
+  <button class="btn-secondary py-3" type="submit">Search</button>
+</form>
+{% include "dashboard/_order_table.html" with orders=page %}
+{% include "partials/_pagination.html" with querystring=request.GET.urlencode %}
+{% endblock %}

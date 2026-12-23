@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static shop_tags %}
+{% block title %}Pay for order {{ order.number }} — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="max-w-2xl mx-auto px-margin-mobile pt-32 pb-24">
+  <p class="font-sans text-label-caps tracking-[0.15em] uppercase text-on-surface-variant mb-2">Order {{ order.number }}</p>
+  <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Complete your payment</h1>
+  <p class="font-display text-headline-md text-on-surface mb-8">{{ order.total|inr }}</p>
+
+  {% if order.payment_method == "razorpay" %}
+    {% if razorpay_error %}
+      <div class="bg-error-container text-on-error-container px-5 py-4 font-sans text-[14px] mb-6" role="alert">Online payment is temporarily unavailable. Please try again in a moment{% if can_switch_to_upi %} or pay by UPI QR instead{% endif %}.</div>
+    {% else %}
+      <p class="font-sans text-body-md text-on-surface-variant mb-6">Pay securely with UPI, card or netbanking through Razorpay.</p>
+      <button type="button" id="rzp-pay" class="btn-primary w-full sm:w-auto">Pay {{ order.total|inr }}</button>
+      <p id="rzp-error" class="hidden text-[13px] text-error font-sans mt-4" role="alert"></p>
+      {{ rzp_config|json_script:"rzp-config" }}
+    {% endif %}
+    {% if can_switch_to_upi %}
+    <form method="post" action="{% url 'orders:switch_to_upi' order.public_id %}" class="mt-8">
+      {% csrf_token %}
+      <button type="submit" class="font-sans text-[13px] underline text-on-surface-variant">Prefer to pay with a UPI QR code instead?</button>
+    </form>
+    {% endif %}
+  {% else %}
+    <div class="border border-outline-variant p-6 sm:p-8">
+      <p class="font-sans text-body-md text-on-surface-variant mb-6">Scan this QR code with any UPI app (Google Pay, PhonePe, Paytm, BHIM) and pay exactly <strong class="text-on-surface">{{ order.total|inr }}</strong>.</p>
+      <div class="flex justify-center mb-6"><div class="w-56 h-56 [&>svg]:w-full [&>svg]:h-full" role="img" aria-label="UPI payment QR code for {{ order.total|inr }}">{{ upi_qr|safe }}</div></div>
+      <p class="text-center font-sans text-[13px] text-on-surface-variant mb-1">Pay to <strong class="text-on-surface">{{ upi_vpa }}</strong></p>
+      <p class="text-center mb-6"><a href="{{ upi_uri }}" class="font-sans text-[13px] underline text-secondary sm:hidden">Open in my UPI app</a></p>
+
+      <form method="post" action="{% url 'orders:upi_reference' order.public_id %}" class="border-t border-outline-variant pt-6">
+        {% csrf_token %}
+        <label class="sm-label" for="{{ upi_form.reference.id_for_label }}">After paying, enter the UPI transaction ID (UTR)</label>
+        {{ upi_form.reference }}
+        <p class="text-[12px] text-on-surface-variant font-sans mt-2">You'll find it in your UPI app under the payment details. We match it against our bank statement, then confirm your order by email.</p>
+        <button type="submit" class="btn-primary w-full mt-5">I've paid — submit reference</button>
+      </form>
+    </div>
+  {% endif %}
+
+  <p class="font-sans text-[12px] text-on-surface-variant mt-8">Your items are reserved for you. Unpaid orders are released after {{ expiry_hours }} hours. <a class="underline" href="{{ order.get_absolute_url }}">View order status</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+  {% if order.payment_method == "razorpay" and not razorpay_error %}
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <script src="{% static 'js/razorpay.js' %}" defer></script>
+  {% endif %}
+{% endblock %}

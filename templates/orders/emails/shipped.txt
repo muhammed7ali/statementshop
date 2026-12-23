@@ -1,0 +1,10 @@
+Hi {{ order.full_name }},
+
+Good news — your order {{ order.number }} has shipped.
+{% if order.courier or order.tracking_number %}
+Courier: {{ order.courier }}
+Tracking number: {{ order.tracking_number }}
+{% endif %}
+View your order: {{ order_url }}
+
+— {{ shop }}

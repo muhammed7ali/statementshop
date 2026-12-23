@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — {{ SHOP_NAME }}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block cart_shell %}{% endblock %}
+{% block content %}
+{% with url_name=request.resolver_match.url_name %}
+<div class="min-h-screen md:flex">
+  <aside class="md:w-64 shrink-0 bg-surface-container-low border-b md:border-b-0 md:border-r border-outline-variant p-4 md:p-6 md:sticky md:top-0 md:h-screen flex flex-col">
+    <div class="mb-4 md:mb-10 flex items-center justify-between">
+      <div>
+        <p class="font-display text-headline-md text-on-surface leading-tight">{{ SHOP_NAME }}</p>
+        <p class="font-sans text-[11px] text-on-surface-variant">Owner dashboard</p>
+      </div>
+    </div>
+    <nav class="flex md:flex-col gap-1 overflow-x-auto no-scrollbar" aria-label="Dashboard">
+      <a class="admin-nav-link whitespace-nowrap {% if url_name == 'overview' %}is-active{% endif %}" href="{% url 'dashboard:overview' %}"><span class="material-symbols-outlined text-[20px]">dashboard</span> Overview</a>
+      <a class="admin-nav-link whitespace-nowrap {% if url_name == 'orders' or url_name == 'order_detail' %}is-active{% endif %}" href="{% url 'dashboard:orders' %}"><span class="material-symbols-outlined text-[20px]">receipt_long</span> Orders</a>
+      <a class="admin-nav-link whitespace-nowrap {% if url_name == 'products' or url_name == 'product_new' or url_name == 'product_edit' %}is-active{% endif %}" href="{% url 'dashboard:products' %}"><span class="material-symbols-outlined text-[20px]">inventory_2</span> Products</a>
+      <a class="admin-nav-link whitespace-nowrap {% if url_name == 'categories' %}is-active{% endif %}" href="{% url 'dashboard:categories' %}"><span class="material-symbols-outlined text-[20px]">category</span> Categories</a>
+    </nav>
+    <div class="hidden md:block mt-auto pt-6 border-t border-outline-variant space-y-1 font-sans text-[13px]">
+      <a class="admin-nav-link" href="{% url 'core:home' %}"><span class="material-symbols-outlined text-[20px]">storefront</span> View shop</a>
+      {% if user.is_superuser %}<a class="admin-nav-link" href="{% url 'admin:collabs_collab_changelist' %}"><span class="material-symbols-outlined text-[20px]">checkroom</span> Collab pages</a>
+      <a class="admin-nav-link" href="/{{ ADMIN_URL_PATH }}"><span class="material-symbols-outlined text-[20px]">settings</span> Advanced admin</a>{% endif %}
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="admin-nav-link w-full text-left"><span class="material-symbols-outlined text-[20px]">logout</span> Sign out</button></form>
+    </div>
+  </aside>
+  <div class="flex-1 min-w-0 p-5 md:p-10 max-w-6xl">
+    {% block dash_content %}{% endblock %}
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

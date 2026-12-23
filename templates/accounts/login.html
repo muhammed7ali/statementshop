@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sign in — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="w-full max-w-md mx-auto px-margin-mobile pt-36 pb-24">
+  <div class="text-center mb-10">
+    <h1 class="font-display text-headline-lg-mobile text-on-surface mb-2">Sign in</h1>
+    <p class="font-sans text-body-md text-on-surface-variant">Access your orders and saved details.</p>
+  </div>
+  <form method="post" class="space-y-6" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% if form.non_field_errors %}<p class="text-[13px] text-error font-sans" role="alert">{{ form.non_field_errors.0 }}</p>{% endif %}
+    {% include "partials/_field.html" with field=form.username %}
+    {% include "partials/_field.html" with field=form.password %}
+    <button type="submit" class="btn-primary w-full">Sign in</button>
+  </form>
+  <p class="text-center font-sans text-[13px] text-on-surface-variant mt-6"><a class="underline" href="{% url 'accounts:password_reset' %}">Forgot your password?</a></p>
+  <p class="text-center font-sans text-[13px] text-on-surface-variant mt-3">New here? <a class="text-on-surface underline" href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+</section>
+{% endblock %}
