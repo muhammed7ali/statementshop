@@ -58,6 +58,18 @@ See `.env.example` for every setting. The important ones:
 On Vercel, the deployment and production hostnames are added automatically from Vercel's system environment variables.
 For a custom domain, also add its hostname to `ALLOWED_HOSTS` and its `https://` origin to `CSRF_TRUSTED_ORIGINS`.
 
+### Deploying on Vercel
+
+Vercel runs `build.py` during its build. This applies database migrations and creates the owner account if
+`OWNER_EMAIL` and `OWNER_PASSWORD` are set. A managed PostgreSQL database is required; SQLite cannot be used on
+Vercel's serverless filesystem.
+
+1. Create a PostgreSQL database (for example, on Neon) and add its connection string as `DATABASE_URL` in Vercel.
+   Use separate databases for Production and Preview deployments.
+2. Set `SECRET_KEY` and `DATABASE_URL` for the deployment environments. Add `OWNER_EMAIL` and `OWNER_PASSWORD`
+   for the first deployment, then remove `OWNER_PASSWORD` after the owner account has been created.
+3. Keep `DEBUG=False`, then redeploy. Vercel serves collected static files automatically.
+
 ## 3. Starting with a clean shop
 
 `python manage.py seed_demo --clear` removes the demo products and categories. Then use the dashboard to add real ones.
